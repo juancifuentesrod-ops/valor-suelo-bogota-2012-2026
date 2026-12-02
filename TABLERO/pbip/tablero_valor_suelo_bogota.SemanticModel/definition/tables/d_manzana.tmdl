@@ -1,0 +1,339 @@
+table d_manzana
+	lineageTag: 21d58c35-f2dc-4759-bf75-0b21beedd915
+
+	measure Manzanas = COUNTROWS ( d_manzana )
+		formatString: #,0
+		displayFolder: Medidas
+		lineageTag: 0fdf8167-aea4-492f-8a93-d7be75dcac78
+
+	measure 'Manzanas panel' = CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[panel_balanceado] = "Sí" )
+		formatString: #,0
+		displayFolder: Medidas
+		lineageTag: ece6f237-5c4d-4443-9eed-36c6ec739c83
+
+	measure '% de manzanas del panel' = DIVIDE ( [Manzanas panel], CALCULATE ( [Manzanas panel], REMOVEFILTERS ( d_tipologia ) ) )
+		formatString: 0.0%
+		displayFolder: Medidas
+		lineageTag: 839fef71-0fbf-442b-bb70-bf6f315ef2bb
+
+	measure 'Mediana valor real' = CALCULATE ( MEDIAN ( f_manzana_anio[v_real] ), d_manzana[panel_balanceado] = "Sí" )
+		formatString: \$#,0
+		displayFolder: Medidas
+		lineageTag: f7f4e7f0-9807-4341-85f2-422b41f726b7
+
+	measure 'Mediana valor nominal' = CALCULATE ( MEDIAN ( f_manzana_anio[v_nominal] ), d_manzana[panel_balanceado] = "Sí" )
+		formatString: \$#,0
+		displayFolder: Medidas
+		lineageTag: ca0cde47-bb66-4ec3-bdab-d67a02f8678a
+
+	measure 'Valor real 2012' = CALCULATE ( [Mediana valor real], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2012 )
+		formatString: \$#,0
+		displayFolder: Medidas
+		lineageTag: c527c122-ed53-43bf-ba7c-457bcffc30ab
+
+	measure 'Valor real 2026' = CALCULATE ( [Mediana valor real], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2026 )
+		formatString: \$#,0
+		displayFolder: Medidas
+		lineageTag: 2769e083-f173-4f49-aa0a-6cc90682c326
+
+	measure 'Valorización real de la mediana' = IF ( NOT ISBLANK ( [Valor real 2012] ) && NOT ISBLANK ( [Valor real 2026] ), DIVIDE ( [Valor real 2026], [Valor real 2012] ) - 1 )
+		formatString: 0.0%
+		displayFolder: Medidas
+		lineageTag: 3b537bf3-9364-404f-a9ad-efd914a24851
+
+	measure 'Índice real (base 2012)' = 100 * DIVIDE ( [Mediana valor real], [Valor real 2012] )
+		formatString: 0.0
+		displayFolder: Medidas
+		lineageTag: 06fcc100-33b0-4390-82d4-bb9d63f4d081
+
+	measure 'TCAC real mediana' = CALCULATE ( MEDIAN ( d_manzana[tcac_real] ), d_manzana[panel_balanceado] = "Sí" ) / 100
+		formatString: 0.0%
+		displayFolder: Medidas
+		lineageTag: d65359d2-778d-485c-8e82-c6a7a0ca93ad
+
+	measure '% con pérdida real' = DIVIDE ( CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[var_real_pct] < 0 ), [Manzanas panel] )
+		formatString: 0.0%
+		displayFolder: Medidas
+		lineageTag: d7964cdd-c918-4bf4-ab04-e155770b918a
+
+	measure '% conglomerado alta valorización' = DIVIDE ( CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[lisa_valorizacion] = "Alto-Alto" ), [Manzanas panel] )
+		formatString: 0.0%
+		displayFolder: Medidas
+		lineageTag: 13665c43-0d04-48e5-b926-cc9549ec4208
+
+	measure '% conglomerado baja valorización' = DIVIDE ( CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[lisa_valorizacion] = "Bajo-Bajo" ), [Manzanas panel] )
+		formatString: 0.0%
+		displayFolder: Medidas
+		lineageTag: c7d0120f-fd4a-44e3-9967-c3d1851abfd3
+
+	measure Gini = MAX ( t_ciudad_anio[gini] )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: ae972dfe-3a3d-4bcd-8eef-ed5f75774fe0
+
+	measure Theil = MAX ( t_ciudad_anio[theil] )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: ca7779ad-639f-40a8-8480-f100dedfdd0c
+
+	measure '% de Theil entre localidades' = MAX ( t_ciudad_anio[pct_entre_localidades] ) / 100
+		formatString: 0.0%
+		displayFolder: Medidas
+		lineageTag: a6bc5a48-b94d-4c7d-bf45-99259454ea36
+
+	measure p90/p10 = MAX ( t_ciudad_anio[p90_p10] )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: a69c1f0b-9f00-401f-927a-120e7148cb48
+
+	measure 'I de Moran' = MAX ( t_ciudad_anio[moran_I] )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: 04109bbe-5e60-4707-86ca-912fd808b4ff
+
+	measure 'Gini 2012' = CALCULATE ( [Gini], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2012 )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: e5f64ccb-d4f2-4b79-b251-7de4589b7ea1
+
+	measure 'Gini 2026' = CALCULATE ( [Gini], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2026 )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: 31d92d8a-70a7-4919-940d-efbdcb1db430
+
+	measure 'p90/p10 2012' = CALCULATE ( [p90/p10], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2012 )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: f08361a7-8207-4083-80d3-74b4890f7acc
+
+	measure 'p90/p10 2026' = CALCULATE ( [p90/p10], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2026 )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: 93154c48-baad-4244-b35b-7aeb6d281e3d
+
+	measure 'Moran 2012' = CALCULATE ( [I de Moran], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2012 )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: 44da2ff4-578a-4707-a573-af3afd206a4b
+
+	measure 'Moran 2026' = CALCULATE ( [I de Moran], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2026 )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: 2bf40a4c-752b-4613-b310-eab0b0852ce9
+
+	measure 'Cobertura valor' = MAX ( t_ciudad_anio[manzanas_con_valor] )
+		formatString: #,0
+		displayFolder: Medidas
+		lineageTag: 3851fee9-3a52-4400-ac43-fb0e62f3957a
+
+	measure 'Cobertura altura' = MAX ( t_ciudad_anio[manzanas_con_altura] )
+		formatString: #,0
+		displayFolder: Medidas
+		lineageTag: 3fccaa08-5a66-4266-905a-559f3ca68b60
+
+	measure 'ρ valor inicial' = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "rho_valor_inicial" )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: 24dcd8d6-36a9-43cc-b5d0-abd41ab952fb
+
+	measure 'ρ cambio en predios' = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "rho_predios" )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: 2816e8eb-1fa3-4ceb-9e7c-db1a9a3c59ae
+
+	measure 'ρ cambio en altura' = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "rho_altura" )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: dbc47aee-b393-4458-a893-de5c426d8215
+
+	measure 'Moran valorización' = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "moran_valorizacion" )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: 954a7f59-cb14-4323-8a99-c0654b0237ad
+
+	measure 'Rangos 2026 vs 2012' = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "rangos_2026_vs_2012" )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: 1dc8ac82-7e47-4fdb-bcff-0867f7cbfcf4
+
+	measure 'Silueta k=5' = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "silueta_k5" )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: f42e9de9-fae5-4c20-b4cc-50355ae26349
+
+	measure 'ARI 30 semillas' = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "ari_semillas" )
+		formatString: 0.000
+		displayFolder: Medidas
+		lineageTag: 553ee811-fc15-4a63-a69c-7bafb8b07d09
+
+	measure '% mismo grupo (semillas)' = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "pct_igual_semillas" ) / 100
+		formatString: 0.0%
+		displayFolder: Medidas
+		lineageTag: e20d6c76-41c1-4da5-a4a0-6702117321bd
+
+	measure '% que aumentó altura' = DIVIDE ( CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[d_altura] > 0, d_manzana[panel_balanceado] = "Sí" ), CALCULATE ( COUNTROWS ( d_manzana ), NOT ISBLANK ( d_manzana[d_altura] ), d_manzana[panel_balanceado] = "Sí" ) )
+		lineageTag: b025476d-4d37-42a6-917b-14588cc6a413
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% que aumentó predios' = DIVIDE ( CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[d_predios] > 0, d_manzana[panel_balanceado] = "Sí" ), [Manzanas panel] )
+		lineageTag: 616e6c3d-e194-43e1-ae74-6cf88fd5af2c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Título filtro' = IF ( ISFILTERED ( d_localidad[localidad] ), CONCATENATEX ( VALUES ( d_localidad[localidad] ), d_localidad[localidad], ", " ), "Toda la ciudad" ) & " · " & FORMAT ( [Manzanas panel], "#,0" ) & " manzanas del panel"
+		lineageTag: 2d350206-fb89-4ee2-9b9d-b49bffc353fe
+
+	column mancodigo
+		dataType: string
+		lineageTag: ecb60457-8ed1-4551-b48b-f98c6ca41b4f
+		sourceColumn: mancodigo
+
+	column loc_codigo
+		dataType: string
+		lineageTag: 911d268c-c0bc-4b67-b8ad-fbc300a5c831
+		sourceColumn: loc_codigo
+
+	column localidad
+		dataType: string
+		lineageTag: a35d49c7-7cb6-46e0-bb64-efdeb092d554
+		sourceColumn: localidad
+
+	column panel_balanceado
+		dataType: string
+		lineageTag: 0bc57308-6ad6-4e7f-ae10-0c956f2ff45d
+		sourceColumn: panel_balanceado
+
+	column v_real_2012
+		dataType: double
+		lineageTag: e7faea46-9299-4e07-a550-5936e5fad11d
+		summarizeBy: sum
+		sourceColumn: v_real_2012
+
+	column v_real_2026
+		dataType: double
+		lineageTag: 56271d10-41d9-4483-a748-4cc490e43f6f
+		summarizeBy: sum
+		sourceColumn: v_real_2026
+
+	column var_real_pct
+		dataType: double
+		lineageTag: 717bdbb8-1a33-4c8d-a5b4-2a8c331e205f
+		summarizeBy: sum
+		sourceColumn: var_real_pct
+
+	column tcac_real
+		dataType: double
+		lineageTag: fc269fab-0df9-4929-bc86-3f1985f4cc58
+		summarizeBy: sum
+		sourceColumn: tcac_real
+
+	column tcac_nominal
+		dataType: double
+		lineageTag: df7c2e0e-7a23-4960-8f46-eea75c89a6ae
+		summarizeBy: sum
+		sourceColumn: tcac_nominal
+
+	column ano_pico_real
+		dataType: double
+		lineageTag: aa8cee5a-8dc8-4c41-8da0-a2bc8ace236a
+		summarizeBy: none
+		sourceColumn: ano_pico_real
+
+	column caida_desde_pico_pct
+		dataType: double
+		lineageTag: 25621071-a2db-4287-b48e-3e5e127721ed
+		summarizeBy: sum
+		sourceColumn: caida_desde_pico_pct
+
+	column predios_2012
+		dataType: double
+		lineageTag: 6d82742b-5006-4817-afd5-b11ab8e0a70a
+		summarizeBy: sum
+		sourceColumn: predios_2012
+
+	column predios_2026
+		dataType: double
+		lineageTag: 786bdf38-1134-4a34-ab0a-58a11ffa25ec
+		summarizeBy: sum
+		sourceColumn: predios_2026
+
+	column d_predios
+		dataType: double
+		lineageTag: 8a10f153-76a4-4d42-8cd2-cab52fdf37be
+		summarizeBy: sum
+		sourceColumn: d_predios
+
+	column altura_2012
+		dataType: double
+		lineageTag: 1ad3067c-9072-4508-99ce-d89a2a677928
+		summarizeBy: sum
+		sourceColumn: altura_2012
+
+	column altura_2026
+		dataType: double
+		lineageTag: a06ecf68-0277-4fe8-aceb-1cd797d22889
+		summarizeBy: sum
+		sourceColumn: altura_2026
+
+	column d_altura
+		dataType: double
+		lineageTag: b5af07a1-f397-4278-bad3-6d934324875c
+		summarizeBy: sum
+		sourceColumn: d_altura
+
+	column grupo
+		dataType: double
+		lineageTag: d8ef56cc-42e6-4417-a965-6b4e570ed41c
+		summarizeBy: none
+		sourceColumn: grupo
+
+	column tipologia
+		dataType: string
+		lineageTag: f3e84105-0218-4976-9a11-adc26fc6ba59
+		sourceColumn: tipologia
+
+	column lisa_valor_2012
+		dataType: string
+		lineageTag: 2fbc8cac-bb58-458f-a6a1-82fdf8d6b728
+		sourceColumn: lisa_valor_2012
+
+	column lisa_valor_2026
+		dataType: string
+		lineageTag: 141b96fd-6190-46a9-b287-a00ae09fffaa
+		sourceColumn: lisa_valor_2026
+
+	column lisa_valorizacion
+		dataType: string
+		lineageTag: 690165af-b0bc-4a47-884a-e56dc3399996
+		sourceColumn: lisa_valorizacion
+
+	column lisa_fdr_valorizacion
+		dataType: string
+		lineageTag: 03a0879d-bb08-44e3-888b-a28e7e8ff139
+		sourceColumn: lisa_fdr_valorizacion
+
+	column rango_tcac
+		dataType: string
+		lineageTag: 8e1bec32-0672-4c6c-9c8b-df7a68699432
+		sourceColumn: rango_tcac
+		sortByColumn: orden_rango_tcac
+
+	column orden_rango_tcac
+		dataType: double
+		lineageTag: fa4cabad-3d7d-452e-88e6-71f848e2b9bd
+		summarizeBy: none
+		sourceColumn: orden_rango_tcac
+
+	partition d_manzana = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "d_manzana.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"mancodigo", type text}, {"loc_codigo", type text}, {"localidad", type text}, {"panel_balanceado", type text}, {"v_real_2012", type number}, {"v_real_2026", type number}, {"var_real_pct", type number}, {"tcac_real", type number}, {"tcac_nominal", type number}, {"ano_pico_real", type number}, {"caida_desde_pico_pct", type number}, {"predios_2012", type number}, {"predios_2026", type number}, {"d_predios", type number}, {"altura_2012", type number}, {"altura_2026", type number}, {"d_altura", type number}, {"grupo", type number}, {"tipologia", type text}, {"lisa_valor_2012", type text}, {"lisa_valor_2026", type text}, {"lisa_valorizacion", type text}, {"lisa_fdr_valorizacion", type text}, {"rango_tcac", type text}, {"orden_rango_tcac", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

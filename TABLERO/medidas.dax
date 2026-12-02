@@ -1,0 +1,80 @@
+DEFINE
+    MEASURE d_manzana[Manzanas] = COUNTROWS ( d_manzana )
+    MEASURE d_manzana[Manzanas panel] =
+        CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[panel_balanceado] = "Sí" )
+    MEASURE d_manzana[% de manzanas del panel] =
+        DIVIDE ( [Manzanas panel], CALCULATE ( [Manzanas panel], REMOVEFILTERS ( d_tipologia ) ) )
+
+    MEASURE d_manzana[Mediana valor real] =
+        CALCULATE ( MEDIAN ( f_manzana_anio[v_real] ), d_manzana[panel_balanceado] = "Sí" )
+    MEASURE d_manzana[Mediana valor nominal] =
+        CALCULATE ( MEDIAN ( f_manzana_anio[v_nominal] ), d_manzana[panel_balanceado] = "Sí" )
+    MEASURE d_manzana[Valor real 2012] =
+        CALCULATE ( [Mediana valor real], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2012 )
+    MEASURE d_manzana[Valor real 2026] =
+        CALCULATE ( [Mediana valor real], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2026 )
+    MEASURE d_manzana[Valorización real de la mediana] =
+        IF ( NOT ISBLANK ( [Valor real 2012] ) && NOT ISBLANK ( [Valor real 2026] ), DIVIDE ( [Valor real 2026], [Valor real 2012] ) - 1 )
+    MEASURE d_manzana[Índice real 2012 = 100] =
+        100 * DIVIDE ( [Mediana valor real], [Valor real 2012] )
+    MEASURE d_manzana[Índice nominal 2012 = 100] =
+        100 * DIVIDE ( [Mediana valor nominal],
+            CALCULATE ( [Mediana valor nominal], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2012 ) )
+
+    MEASURE d_manzana[TCAC real mediana] =
+        CALCULATE ( MEDIAN ( d_manzana[tcac_real] ), d_manzana[panel_balanceado] = "Sí" ) / 100
+    MEASURE d_manzana[% con pérdida real] =
+        DIVIDE ( CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[var_real_pct] < 0 ), [Manzanas panel] )
+
+    MEASURE d_manzana[% que aumentó altura] =
+        DIVIDE (
+            CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[d_altura] > 0, d_manzana[panel_balanceado] = "Sí" ),
+            CALCULATE ( COUNTROWS ( d_manzana ), NOT ISBLANK ( d_manzana[d_altura] ), d_manzana[panel_balanceado] = "Sí" ) )
+    MEASURE d_manzana[% que aumentó predios] =
+        DIVIDE (
+            CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[d_predios] > 0, d_manzana[panel_balanceado] = "Sí" ),
+            [Manzanas panel] )
+
+    MEASURE d_manzana[% conglomerado alta valorización] =
+        DIVIDE ( CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[lisa_valorizacion] = "Alto-Alto" ), [Manzanas panel] )
+    MEASURE d_manzana[% conglomerado baja valorización] =
+        DIVIDE ( CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[lisa_valorizacion] = "Bajo-Bajo" ), [Manzanas panel] )
+
+    MEASURE d_manzana[Gini] = MAX ( t_ciudad_anio[gini] )
+    MEASURE d_manzana[Theil] = MAX ( t_ciudad_anio[theil] )
+    MEASURE d_manzana[% de Theil entre localidades] = MAX ( t_ciudad_anio[pct_entre_localidades] ) / 100
+    MEASURE d_manzana[p90/p10] = MAX ( t_ciudad_anio[p90_p10] )
+    MEASURE d_manzana[I de Moran] = MAX ( t_ciudad_anio[moran_I] )
+    MEASURE d_manzana[Gini 2012] = CALCULATE ( [Gini], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2012 )
+    MEASURE d_manzana[Gini 2026] = CALCULATE ( [Gini], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2026 )
+    MEASURE d_manzana[p90/p10 2012] = CALCULATE ( [p90/p10], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2012 )
+    MEASURE d_manzana[p90/p10 2026] = CALCULATE ( [p90/p10], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2026 )
+    MEASURE d_manzana[Moran 2012] = CALCULATE ( [I de Moran], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2012 )
+    MEASURE d_manzana[Moran 2026] = CALCULATE ( [I de Moran], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2026 )
+    MEASURE d_manzana[Cobertura valor] = MAX ( t_ciudad_anio[manzanas_con_valor] )
+    MEASURE d_manzana[Cobertura altura] = MAX ( t_ciudad_anio[manzanas_con_altura] )
+
+    MEASURE d_manzana[ρ valor inicial] = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "rho_valor_inicial" )
+    MEASURE d_manzana[ρ cambio en predios] = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "rho_predios" )
+    MEASURE d_manzana[ρ cambio en altura] = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "rho_altura" )
+    MEASURE d_manzana[Moran valorización] = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "moran_valorizacion" )
+    MEASURE d_manzana[Rangos 2026 vs 2012] = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "rangos_2026_vs_2012" )
+    MEASURE d_manzana[Silueta k=5] = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "silueta_k5" )
+    MEASURE d_manzana[ARI 30 semillas] = LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "ari_semillas" )
+    MEASURE d_manzana[% mismo grupo (semillas)] =
+        LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "pct_igual_semillas" ) / 100
+
+    MEASURE d_manzana[Título filtro] =
+        VAR l = IF ( ISFILTERED ( d_localidad[localidad] ),
+                     CONCATENATEX ( VALUES ( d_localidad[localidad] ), d_localidad[localidad], ", " ),
+                     "Toda la ciudad" )
+        RETURN l & " · " & FORMAT ( [Manzanas panel], "#,0" ) & " manzanas del panel"
+
+EVALUATE
+ROW (
+    "Manzanas panel", [Manzanas panel],
+    "Valorización real de la mediana", [Valorización real de la mediana],
+    "TCAC real mediana", [TCAC real mediana],
+    "Gini 2012", [Gini 2012],
+    "Gini 2026", [Gini 2026]
+)

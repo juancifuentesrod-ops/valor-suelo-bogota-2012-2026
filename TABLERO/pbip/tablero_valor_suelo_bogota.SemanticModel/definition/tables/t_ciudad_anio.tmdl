@@ -1,0 +1,87 @@
+table t_ciudad_anio
+	lineageTag: 40432f9c-57c7-46df-8028-988d683bb2f1
+
+	column ano
+		dataType: int64
+		lineageTag: c944d721-058a-4431-a1dc-945152765b27
+		summarizeBy: none
+		sourceColumn: ano
+
+	column mediana_nominal
+		dataType: double
+		lineageTag: 55d4a088-cd03-4fc5-9e7e-9787ef602e6d
+		summarizeBy: sum
+		sourceColumn: mediana_nominal
+
+	column mediana_real
+		dataType: double
+		lineageTag: 03120f52-acb3-4ce1-a8d4-8b55e5c7eb4f
+		summarizeBy: sum
+		sourceColumn: mediana_real
+
+	column gini
+		dataType: double
+		lineageTag: ff17268d-330e-4a43-a11b-e3d5084b40ca
+		summarizeBy: sum
+		sourceColumn: gini
+
+	column p90_p10
+		dataType: double
+		lineageTag: 11ef735a-7279-46ab-94ad-2183a98e43f1
+		summarizeBy: sum
+		sourceColumn: p90_p10
+
+	column theil
+		dataType: double
+		lineageTag: 59e984c3-faf1-4090-ac62-ec3afc5d533c
+		summarizeBy: sum
+		sourceColumn: theil
+
+	column pct_entre_localidades
+		dataType: double
+		lineageTag: 291797c8-de1c-4757-830d-6aa336f6a371
+		summarizeBy: sum
+		sourceColumn: pct_entre_localidades
+
+	column moran_I
+		dataType: double
+		lineageTag: 747568f5-d03c-4113-bfea-34442017ab79
+		summarizeBy: sum
+		sourceColumn: moran_I
+
+	column manzanas_con_valor
+		dataType: int64
+		lineageTag: 2f56ad99-fd55-47c1-9e94-509fb0433525
+		summarizeBy: sum
+		sourceColumn: manzanas_con_valor
+
+	column manzanas_con_predios
+		dataType: int64
+		lineageTag: 2e048ca6-1863-466f-9923-72413af83139
+		summarizeBy: sum
+		sourceColumn: manzanas_con_predios
+
+	column manzanas_con_altura
+		dataType: int64
+		lineageTag: f6a00afd-5192-4c18-8cde-11b772520dfa
+		summarizeBy: sum
+		sourceColumn: manzanas_con_altura
+
+	column indice_real_2012_100
+		dataType: double
+		lineageTag: 09ddc442-aa48-41e7-9a91-5fc354183b17
+		summarizeBy: sum
+		sourceColumn: indice_real_2012_100
+
+	partition t_ciudad_anio = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "t_ciudad_anio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"ano", Int64.Type}, {"mediana_nominal", type number}, {"mediana_real", type number}, {"gini", type number}, {"p90_p10", type number}, {"theil", type number}, {"pct_entre_localidades", type number}, {"moran_I", type number}, {"manzanas_con_valor", Int64.Type}, {"manzanas_con_predios", Int64.Type}, {"manzanas_con_altura", Int64.Type}, {"indice_real_2012_100", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

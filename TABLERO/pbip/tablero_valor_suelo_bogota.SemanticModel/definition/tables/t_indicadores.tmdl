@@ -1,0 +1,31 @@
+table t_indicadores
+	lineageTag: 63d5a837-db8e-418f-b6c5-e60fff743df1
+
+	column clave
+		dataType: string
+		lineageTag: 8a881afd-319f-4704-a7ca-b09e40fb92d4
+		sourceColumn: clave
+
+	column valor
+		dataType: double
+		lineageTag: 21272da3-ec6f-4352-8bf3-f97274d568b7
+		summarizeBy: sum
+		sourceColumn: valor
+
+	column descripcion
+		dataType: string
+		lineageTag: 23de0b66-6c64-4c0b-92a5-00b49e5cbb54
+		sourceColumn: descripcion
+
+	partition t_indicadores = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "t_indicadores.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"clave", type text}, {"valor", type number}, {"descripcion", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,32 @@
+relationship rel_f_manzana_anio_mancodigo_d_manzana
+	fromColumn: f_manzana_anio.mancodigo
+	toColumn: d_manzana.mancodigo
+
+relationship rel_f_manzana_anio_ano_d_anio
+	fromColumn: f_manzana_anio.ano
+	toColumn: d_anio.ano
+
+relationship rel_t_ciudad_anio_ano_d_anio
+	fromColumn: t_ciudad_anio.ano
+	toColumn: d_anio.ano
+
+relationship rel_t_serie_localidad_ano_d_anio
+	fromColumn: t_serie_localidad.ano
+	toColumn: d_anio.ano
+
+relationship rel_d_manzana_localidad_d_localidad
+	fromColumn: d_manzana.localidad
+	toColumn: d_localidad.localidad
+
+relationship rel_t_serie_localidad_localidad_d_localidad
+	fromColumn: t_serie_localidad.localidad
+	toColumn: d_localidad.localidad
+
+relationship rel_t_asociacion_localidad_localidad_d_localidad
+	fromColumn: t_asociacion_localidad.localidad
+	toColumn: d_localidad.localidad
+
+relationship rel_d_manzana_tipologia_d_tipologia
+	fromColumn: d_manzana.tipologia
+	toColumn: d_tipologia.tipologia
+

@@ -1,0 +1,108 @@
+table d_tipologia
+	lineageTag: 519a36f7-b68c-47d6-ade1-fd85aa04595d
+
+	column grupo
+		dataType: int64
+		lineageTag: dbf885ba-c500-4dd8-9de7-f05547958a62
+		summarizeBy: none
+		sourceColumn: grupo
+
+	column orden
+		dataType: int64
+		lineageTag: 9d8cb31d-5e6f-4d0e-a0cf-af06a969946b
+		summarizeBy: none
+		sourceColumn: orden
+
+	column tipologia
+		dataType: string
+		lineageTag: f4b0c49e-f90c-4a7a-8065-17d7a4f0bcd5
+		sourceColumn: tipologia
+		sortByColumn: orden
+
+	column nombre_tecnico
+		dataType: string
+		lineageTag: eac9ede1-ff45-4575-8547-b9036e4f75ed
+		sourceColumn: nombre_tecnico
+
+	column color
+		dataType: string
+		lineageTag: ba59aafd-c888-4ad6-ad7d-7141f14bb567
+		sourceColumn: color
+
+	column n
+		dataType: double
+		lineageTag: e5cba769-70bd-43bc-9862-62b77b949939
+		summarizeBy: none
+		sourceColumn: n
+
+	column pct
+		dataType: double
+		lineageTag: a6a027c6-8648-4d63-bcdf-609129fd76e7
+		summarizeBy: sum
+		sourceColumn: pct
+
+	column tcac_mediana
+		dataType: double
+		lineageTag: e7fa43d5-2e7d-48f0-a8b3-e15e5501c65a
+		summarizeBy: sum
+		sourceColumn: tcac_mediana
+
+	column pct_aumenta_altura
+		dataType: double
+		lineageTag: 08979ea7-2f63-4870-99f5-03d9ebf3e587
+		summarizeBy: sum
+		sourceColumn: pct_aumenta_altura
+
+	column pct_aumenta_predios
+		dataType: double
+		lineageTag: 36a85c93-d0f6-4c8f-ae8c-d656558e0ed5
+		summarizeBy: sum
+		sourceColumn: pct_aumenta_predios
+
+	column valor_2012_mediano
+		dataType: double
+		lineageTag: 95119247-8618-4ad4-974f-69077e2ed49b
+		summarizeBy: sum
+		sourceColumn: valor_2012_mediano
+
+	column pct_min
+		dataType: double
+		lineageTag: d09e04f6-a08e-4340-8843-d5d41086f198
+		summarizeBy: sum
+		sourceColumn: pct_min
+
+	column pct_max
+		dataType: double
+		lineageTag: 6939c5c1-8925-4832-b46f-450b36dcdceb
+		summarizeBy: sum
+		sourceColumn: pct_max
+
+	column tcac_mediana_min
+		dataType: double
+		lineageTag: e1626517-daec-4280-90ef-3b1417c8b066
+		summarizeBy: sum
+		sourceColumn: tcac_mediana_min
+
+	column tcac_mediana_max
+		dataType: double
+		lineageTag: c8d310b8-a0a6-42b0-ad36-3f6b9bce983d
+		summarizeBy: sum
+		sourceColumn: tcac_mediana_max
+
+	column para_que_sirve
+		dataType: string
+		lineageTag: c713ebec-ed88-4e40-9594-83bd4cdac6a4
+		sourceColumn: para_que_sirve
+
+	partition d_tipologia = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "d_tipologia.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"grupo", Int64.Type}, {"orden", Int64.Type}, {"tipologia", type text}, {"nombre_tecnico", type text}, {"color", type text}, {"n", type number}, {"pct", type number}, {"tcac_mediana", type number}, {"pct_aumenta_altura", type number}, {"pct_aumenta_predios", type number}, {"valor_2012_mediano", type number}, {"pct_min", type number}, {"pct_max", type number}, {"tcac_mediana_min", type number}, {"tcac_mediana_max", type number}, {"para_que_sirve", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

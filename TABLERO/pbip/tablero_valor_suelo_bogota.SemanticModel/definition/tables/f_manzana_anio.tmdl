@@ -1,0 +1,50 @@
+table f_manzana_anio
+	lineageTag: 3dacd733-8640-49ab-9cfd-b7795b072faf
+
+	column mancodigo
+		dataType: string
+		lineageTag: ec21fa5c-bad3-464c-af5e-1e9cb05eb078
+		sourceColumn: mancodigo
+
+	column ano
+		dataType: int64
+		lineageTag: f6c3ada4-e081-4346-9acf-f0c6da6d1d14
+		summarizeBy: none
+		sourceColumn: ano
+
+	column v_nominal
+		dataType: double
+		lineageTag: ff95d3fa-f01c-4c86-a647-bfbb13054d7b
+		summarizeBy: sum
+		sourceColumn: v_nominal
+
+	column v_real
+		dataType: double
+		lineageTag: 9412a4c9-3540-4fa1-a5a3-6c9cf78a37a8
+		summarizeBy: sum
+		sourceColumn: v_real
+
+	column n_predios
+		dataType: double
+		lineageTag: 006e3c02-24d7-47c1-abf1-22a17840d7d0
+		summarizeBy: sum
+		sourceColumn: n_predios
+
+	column altura
+		dataType: double
+		lineageTag: d34caef2-e4aa-43a7-9358-b5e8920a3602
+		summarizeBy: sum
+		sourceColumn: altura
+
+	partition f_manzana_anio = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "f_manzana_anio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"mancodigo", type text}, {"ano", Int64.Type}, {"v_nominal", type number}, {"v_real", type number}, {"n_predios", type number}, {"altura", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

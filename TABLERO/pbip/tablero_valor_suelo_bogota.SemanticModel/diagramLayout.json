@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 22.399999618530273
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 50.93781687302959,
+            "y": 959.40493807087319
+          },
+          "nodeIndex": "d_anio",
+          "nodeLineageTag": "8f05e2ba-086f-4c44-9d09-cf564e466d1e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 410.19871966215214,
+            "y": 1011.0812988081664
+          },
+          "nodeIndex": "d_localidad",
+          "nodeLineageTag": "2c4880e5-feca-4324-ac3e-4c3d83003f01",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 394.969438785619,
+            "y": 303.74189183790395
+          },
+          "nodeIndex": "d_manzana",
+          "nodeLineageTag": "21d58c35-f2dc-4759-bf75-0b21beedd915",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 532.39813727092235,
+            "y": -50
+          },
+          "nodeIndex": "d_tipologia",
+          "nodeLineageTag": "519a36f7-b68c-47d6-ade1-fd85aa04595d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 424.22258197458723
+          },
+          "nodeIndex": "f_manzana_anio",
+          "nodeLineageTag": "3dacd733-8640-49ab-9cfd-b7795b072faf",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 587.85903981960223,
+            "y": 1364.4314954897386
+          },
+          "nodeIndex": "t_asociacion_localidad",
+          "nodeLineageTag": "09686dad-ad5c-4d8a-8bbb-c4dbf0f47cde",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 337.05615360984359,
+            "y": 657.41757097259051
+          },
+          "nodeIndex": "t_ciudad_anio",
+          "nodeLineageTag": "40432f9c-57c7-46df-8028-988d683bb2f1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 821.85903981960234,
+            "y": 669.2157477448693
+          },
+          "nodeIndex": "t_estabilidad",
+          "nodeLineageTag": "5b15afef-5f76-4110-ab1d-54f56abffefe",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1105.8590398196025,
+            "y": 743.2157477448693
+          },
+          "nodeIndex": "t_indicadores",
+          "nodeLineageTag": "63d5a837-db8e-418f-b6c5-e60fff743df1",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 242.80186272685387,
+            "y": 1362.8809631279714
+          },
+          "nodeIndex": "t_serie_localidad",
+          "nodeLineageTag": "25bd9317-502f-45d2-add8-12319c84e970",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

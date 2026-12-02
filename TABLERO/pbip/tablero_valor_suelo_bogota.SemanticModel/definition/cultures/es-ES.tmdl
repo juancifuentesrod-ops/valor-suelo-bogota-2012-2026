@@ -1,0 +1,879 @@
+cultureInfo es-ES
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "d_manzana.manzanas_panel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Manzanas panel"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Manzanas del panel": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Manzanas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.mediana_valor_real": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Mediana valor real"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Real (dic-2025)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.mediana_valor_nominal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Mediana valor nominal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nominal": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.valor_real_2012": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Valor real 2012"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mediana 2012 ($/m²)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Mediana 2012": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.valorización_real_de_la_mediana": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Valorización real de la mediana"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Valorización real": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Valorización": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.gini_2012": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Gini 2012"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gini 2012": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.tcac_real_mediana": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "TCAC real mediana"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "TCAC real mediana": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Tasa anual real (TCAC)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "TCAC": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.gini_2026": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Gini 2026"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gini 2026": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.con_pérdida_real": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "% con pérdida real"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Manzanas con pérdida real": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "% con pérdida": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.valor_real_2026": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Valor real 2026"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mediana 2026 ($/m²)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Mediana 2026": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.p90_p10": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "p90/p10"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "p90/p10": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.de_theil_entre_localidades": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "% de Theil entre localidades"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% entre localidades": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.p90_p10_2026": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "p90/p10 2026"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "p90/p10 2026": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.gini": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Gini"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gini": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.theil": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Theil"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Theil": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.p90_p10_2012": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "p90/p10 2012"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "p90/p10 2012": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.moran_2012": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Moran 2012"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "I de Moran 2012": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.conglomerado_alta_valorización": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "% conglomerado alta valorización"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Alta valorización (alto-alto)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.conglomerado_baja_valorización": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "% conglomerado baja valorización"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Baja valorización (bajo-bajo)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.moran_2026": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Moran 2026"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "I de Moran 2026": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.i_de_moran": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "I de Moran"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "I de Moran": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.moran_valorización": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Moran valorización"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Moran de la valorización": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.rangos_2026_vs_2012": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Rangos 2026 vs 2012"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rangos 2026 vs 2012": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.ρ_cambio_en_altura": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "ρ cambio en altura"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ρ cambio en altura": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.ari_30_semillas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "ARI 30 semillas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Estabilidad (ARI)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.ρ_valor_inicial": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "ρ valor inicial"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ρ valor inicial": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.silueta_k5": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Silueta k=5"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Silueta (k = 5)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.mismo_grupo_semillas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "% mismo grupo (semillas)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mismo grupo, 30 semillas": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.ρ_cambio_en_predios": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "ρ cambio en predios"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ρ cambio en predios": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.cobertura_valor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Cobertura valor"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Manzanas con valor": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_manzana.cobertura_altura": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_manzana",
+			          "ConceptualProperty": "Cobertura altura"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Manzanas con altura": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_localidad.localidad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_localidad",
+			          "ConceptualProperty": "localidad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Localidad": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_tipologia.tipologia": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_tipologia",
+			          "ConceptualProperty": "tipologia"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tipología": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_tipologia.para_que_sirve": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_tipologia",
+			          "ConceptualProperty": "para_que_sirve"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Para qué sirve": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_anio.ano": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_anio",
+			          "ConceptualProperty": "ano"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vigencia": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_anio.tramo_altura": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_anio",
+			          "ConceptualProperty": "tramo_altura"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tramo de altura": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_anio.malla_congelada": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_anio",
+			          "ConceptualProperty": "malla_congelada"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Malla congelada": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "d_anio.nota_calidad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "d_anio",
+			          "ConceptualProperty": "nota_calidad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Nota de calidad": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

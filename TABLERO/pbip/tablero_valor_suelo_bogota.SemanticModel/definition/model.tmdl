@@ -1,0 +1,28 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CO
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DaxQueryView_Desktop","DevMode"]
+
+annotation PBI_QueryOrder = ["d_anio","d_localidad","d_manzana","d_tipologia","f_manzana_anio","t_asociacion_localidad","t_ciudad_anio","t_estabilidad","t_indicadores","t_serie_localidad","RutaDatos"]
+
+ref table d_anio
+ref table d_localidad
+ref table d_manzana
+ref table d_tipologia
+ref table f_manzana_anio
+ref table t_asociacion_localidad
+ref table t_ciudad_anio
+ref table t_estabilidad
+ref table t_indicadores
+ref table t_serie_localidad
+
+ref cultureInfo es-ES
+

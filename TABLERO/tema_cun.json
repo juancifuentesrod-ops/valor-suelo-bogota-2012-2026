@@ -1,0 +1,26 @@
+{
+  "name": "CUN institucional",
+  "dataColors": ["#3553C8", "#CE0058", "#FF9E1B", "#91DC00", "#39C4F5", "#0C2340", "#48A9C5", "#3DDCF1"],
+  "background": "#FFFFFF",
+  "foreground": "#0C2340",
+  "tableAccent": "#3553C8",
+  "good": "#91DC00",
+  "neutral": "#FF9E1B",
+  "bad": "#CE0058",
+  "maximum": "#0C2340",
+  "center": "#39C4F5",
+  "minimum": "#E8F7FD",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#0C2340"},
+    "header": {"fontFace": "Segoe UI Semibold", "fontSize": 11, "color": "#0C2340"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 9, "color": "#333F4F"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 24, "color": "#0C2340"}
+  },
+  "visualStyles": {
+    "*": {"*": {
+      "border": [{"show": true, "color": {"solid": {"color": "#E3E7EE"}}, "radius": 6}],
+      "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}}]
+    }},
+    "page": {"*": {"background": [{"color": {"solid": {"color": "#F4F6FA"}}, "transparency": 0}]}}
+  }
+}

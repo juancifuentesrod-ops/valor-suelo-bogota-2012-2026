@@ -1,0 +1,48 @@
+table t_asociacion_localidad
+	lineageTag: 09686dad-ad5c-4d8a-8bbb-c4dbf0f47cde
+
+	column localidad
+		dataType: string
+		lineageTag: b3519df5-1108-4763-9339-dcf7a0f43a3c
+		sourceColumn: localidad
+
+	column variable
+		dataType: string
+		lineageTag: 50265df3-14f1-47b2-8341-e47fe2453b23
+		sourceColumn: variable
+
+	column n
+		dataType: int64
+		lineageTag: 60f63c48-66b1-4e1e-a33b-b0ca214d4179
+		summarizeBy: none
+		sourceColumn: n
+
+	column rho
+		dataType: double
+		lineageTag: 17e3ab48-1426-45b6-91a3-18c5caf69761
+		summarizeBy: sum
+		sourceColumn: rho
+
+	column p
+		dataType: double
+		lineageTag: ff56b18b-bcdc-4b14-909d-f474d5bf03d9
+		summarizeBy: sum
+		sourceColumn: p
+
+	column significativa_fdr
+		dataType: string
+		lineageTag: e7e28a58-984f-48f0-bf9c-464de35ea520
+		sourceColumn: significativa_fdr
+
+	partition t_asociacion_localidad = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "t_asociacion_localidad.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"localidad", type text}, {"variable", type text}, {"n", Int64.Type}, {"rho", type number}, {"p", type number}, {"significativa_fdr", type text}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

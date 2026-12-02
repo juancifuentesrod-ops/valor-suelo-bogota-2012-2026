@@ -1,0 +1,42 @@
+table d_anio
+	lineageTag: 8f05e2ba-086f-4c44-9d09-cf564e466d1e
+
+	column ano
+		dataType: int64
+		lineageTag: 79a17701-6ecc-4e5c-a3d3-faf824dd678c
+		summarizeBy: none
+		sourceColumn: ano
+
+	column tramo_altura
+		dataType: string
+		lineageTag: d872dcac-0042-419b-8dfd-79ddb51b15e8
+		sourceColumn: tramo_altura
+
+	column malla_congelada
+		dataType: string
+		lineageTag: 623249f8-cce2-4033-9807-c5194cca6199
+		sourceColumn: malla_congelada
+
+	column nota_calidad
+		dataType: string
+		lineageTag: 978a0b08-ef63-4901-bcb8-cc0b1096b591
+		sourceColumn: nota_calidad
+
+	column factor_ipc_dic2025
+		dataType: double
+		lineageTag: f2a9bae0-0879-4a60-8b1c-2e2820fa5fa9
+		summarizeBy: sum
+		sourceColumn: factor_ipc_dic2025
+
+	partition d_anio = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "d_anio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"ano", Int64.Type}, {"tramo_altura", type text}, {"malla_congelada", type text}, {"nota_calidad", type text}, {"factor_ipc_dic2025", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

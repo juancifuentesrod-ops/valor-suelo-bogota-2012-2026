@@ -1,0 +1,73 @@
+table t_estabilidad
+	lineageTag: 5b15afef-5f76-4110-ab1d-54f56abffefe
+
+	column escenario
+		dataType: string
+		lineageTag: c4f2d52b-b09a-4064-8a75-4114be1d8d66
+		sourceColumn: escenario
+
+	column descripcion
+		dataType: string
+		lineageTag: 7d49aafd-9a03-414a-a3d7-fb5e861e97b0
+		sourceColumn: descripcion
+
+	column ari_media
+		dataType: double
+		lineageTag: a07ed765-0e01-46ff-8b0e-19f3618237c0
+		summarizeBy: sum
+		sourceColumn: ari_media
+
+	column ari_min
+		dataType: double
+		lineageTag: c4ec9d33-18a5-4f87-8932-745b4b945803
+		summarizeBy: sum
+		sourceColumn: ari_min
+
+	column ari_max
+		dataType: double
+		lineageTag: 6293db93-6cfb-4685-9c99-9e1159412183
+		summarizeBy: sum
+		sourceColumn: ari_max
+
+	column pct_igual_media
+		dataType: double
+		lineageTag: 86fac874-d488-4066-8c16-c57e0b89f1ac
+		summarizeBy: sum
+		sourceColumn: pct_igual_media
+
+	column pct_igual_min
+		dataType: double
+		lineageTag: 7eb35441-0bff-415b-8893-497e575050f1
+		summarizeBy: sum
+		sourceColumn: pct_igual_min
+
+	column rep_ari_mayor_090
+		dataType: int64
+		lineageTag: 651a3154-25de-44fb-8e4e-e17a9d92285b
+		summarizeBy: none
+		sourceColumn: rep_ari_mayor_090
+
+	column inercia_rel_min_pct
+		dataType: double
+		lineageTag: dbcf5c62-8c24-4df7-a31f-283a8893bc74
+		summarizeBy: sum
+		sourceColumn: inercia_rel_min_pct
+
+	column inercia_rel_media_pct
+		dataType: double
+		lineageTag: 6f265e31-3c33-4132-97d2-49ac6ec28154
+		summarizeBy: sum
+		sourceColumn: inercia_rel_media_pct
+
+	partition t_estabilidad = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "t_estabilidad.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"escenario", type text}, {"descripcion", type text}, {"ari_media", type number}, {"ari_min", type number}, {"ari_max", type number}, {"pct_igual_media", type number}, {"pct_igual_min", type number}, {"rep_ari_mayor_090", Int64.Type}, {"inercia_rel_min_pct", type number}, {"inercia_rel_media_pct", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

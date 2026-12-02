@@ -1,0 +1,826 @@
+createOrReplace
+
+	expression RutaDatos = "C:\ruta\al\proyecto\TABLERO\datos\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	table d_anio
+
+		column ano
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ano
+
+		column tramo_altura
+			dataType: string
+			sourceColumn: tramo_altura
+
+		column malla_congelada
+			dataType: string
+			sourceColumn: malla_congelada
+
+		column nota_calidad
+			dataType: string
+			sourceColumn: nota_calidad
+
+		column factor_ipc_dic2025
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: factor_ipc_dic2025
+
+		partition d_anio = m
+			mode: import
+			source =
+					let
+					    Origen = Csv.Document(File.Contents(RutaDatos & "d_anio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					    Tipos = Table.TransformColumnTypes(Encabezados, {{"ano", Int64.Type}, {"tramo_altura", type text}, {"malla_congelada", type text}, {"nota_calidad", type text}, {"factor_ipc_dic2025", type number}}, "en-US")
+					in
+					    Tipos
+
+	table d_localidad
+
+		column localidad
+			dataType: string
+			sourceColumn: localidad
+
+		column loc_codigo
+			dataType: string
+			sourceColumn: loc_codigo
+
+		column ranking
+			dataType: double
+			summarizeBy: none
+			sourceColumn: ranking
+
+		column n_manzanas
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: n_manzanas
+
+		column mediana_real_2012
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: mediana_real_2012
+
+		column mediana_real_2026
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: mediana_real_2026
+
+		column tcac_real_mediana
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: tcac_real_mediana
+
+		column tcac_real_p25
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: tcac_real_p25
+
+		column tcac_real_p75
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: tcac_real_p75
+
+		column pct_manzanas_perdieron
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: pct_manzanas_perdieron
+
+		column var_real_de_la_mediana_pct
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: var_real_de_la_mediana_pct
+
+		column tasa_descarte_pct
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: tasa_descarte_pct
+
+		column pct_conglomerado_alta_valorizacion
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: pct_conglomerado_alta_valorizacion
+
+		column pct_conglomerado_baja_valorizacion
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: pct_conglomerado_baja_valorizacion
+
+		partition d_localidad = m
+			mode: import
+			source =
+					let
+					    Origen = Csv.Document(File.Contents(RutaDatos & "d_localidad.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					    Tipos = Table.TransformColumnTypes(Encabezados, {{"localidad", type text}, {"loc_codigo", type text}, {"ranking", type number}, {"n_manzanas", type number}, {"mediana_real_2012", type number}, {"mediana_real_2026", type number}, {"tcac_real_mediana", type number}, {"tcac_real_p25", type number}, {"tcac_real_p75", type number}, {"pct_manzanas_perdieron", type number}, {"var_real_de_la_mediana_pct", type number}, {"tasa_descarte_pct", type number}, {"pct_conglomerado_alta_valorizacion", type number}, {"pct_conglomerado_baja_valorizacion", type number}}, "en-US")
+					in
+					    Tipos
+
+	table d_manzana
+
+		measure 'Manzanas' =
+				COUNTROWS ( d_manzana )
+			formatString: #,0
+			displayFolder: Medidas
+
+		measure 'Manzanas panel' =
+				CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[panel_balanceado] = "Sí" )
+			formatString: #,0
+			displayFolder: Medidas
+
+		measure '% de manzanas del panel' =
+				DIVIDE ( [Manzanas panel], CALCULATE ( [Manzanas panel], REMOVEFILTERS ( d_tipologia ) ) )
+			formatString: 0.0%
+			displayFolder: Medidas
+
+		measure 'Mediana valor real' =
+				CALCULATE ( MEDIAN ( f_manzana_anio[v_real] ), d_manzana[panel_balanceado] = "Sí" )
+			formatString: \$#,0
+			displayFolder: Medidas
+
+		measure 'Mediana valor nominal' =
+				CALCULATE ( MEDIAN ( f_manzana_anio[v_nominal] ), d_manzana[panel_balanceado] = "Sí" )
+			formatString: \$#,0
+			displayFolder: Medidas
+
+		measure 'Valor real 2012' =
+				CALCULATE ( [Mediana valor real], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2012 )
+			formatString: \$#,0
+			displayFolder: Medidas
+
+		measure 'Valor real 2026' =
+				CALCULATE ( [Mediana valor real], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2026 )
+			formatString: \$#,0
+			displayFolder: Medidas
+
+		measure 'Valorización real de la mediana' =
+				IF ( NOT ISBLANK ( [Valor real 2012] ) && NOT ISBLANK ( [Valor real 2026] ), DIVIDE ( [Valor real 2026], [Valor real 2012] ) - 1 )
+			formatString: 0.0%
+			displayFolder: Medidas
+
+		measure 'Índice real 2012 = 100' =
+				100 * DIVIDE ( [Mediana valor real], [Valor real 2012] )
+			formatString: 0.0
+			displayFolder: Medidas
+
+		measure 'Índice nominal 2012 = 100' =
+				100 * DIVIDE ( [Mediana valor nominal],
+				            CALCULATE ( [Mediana valor nominal], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2012 ) )
+			formatString: 0.0
+			displayFolder: Medidas
+
+		measure 'TCAC real mediana' =
+				CALCULATE ( MEDIAN ( d_manzana[tcac_real] ), d_manzana[panel_balanceado] = "Sí" ) / 100
+			formatString: 0.0%
+			displayFolder: Medidas
+
+		measure '% con pérdida real' =
+				DIVIDE ( CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[var_real_pct] < 0 ), [Manzanas panel] )
+			formatString: 0.0%
+			displayFolder: Medidas
+
+		measure '% que aumentó altura' =
+				DIVIDE (
+				            CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[d_altura] > 0, d_manzana[panel_balanceado] = "Sí" ),
+				            CALCULATE ( COUNTROWS ( d_manzana ), NOT ISBLANK ( d_manzana[d_altura] ), d_manzana[panel_balanceado] = "Sí" ) )
+			formatString: 0.0%
+			displayFolder: Medidas
+
+		measure '% que aumentó predios' =
+				DIVIDE (
+				            CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[d_predios] > 0, d_manzana[panel_balanceado] = "Sí" ),
+				            [Manzanas panel] )
+			formatString: 0.0%
+			displayFolder: Medidas
+
+		measure '% conglomerado alta valorización' =
+				DIVIDE ( CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[lisa_valorizacion] = "Alto-Alto" ), [Manzanas panel] )
+			formatString: 0.0%
+			displayFolder: Medidas
+
+		measure '% conglomerado baja valorización' =
+				DIVIDE ( CALCULATE ( COUNTROWS ( d_manzana ), d_manzana[lisa_valorizacion] = "Bajo-Bajo" ), [Manzanas panel] )
+			formatString: 0.0%
+			displayFolder: Medidas
+
+		measure 'Gini' =
+				MAX ( t_ciudad_anio[gini] )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'Theil' =
+				MAX ( t_ciudad_anio[theil] )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure '% de Theil entre localidades' =
+				MAX ( t_ciudad_anio[pct_entre_localidades] ) / 100
+			formatString: 0.0%
+			displayFolder: Medidas
+
+		measure 'p90/p10' =
+				MAX ( t_ciudad_anio[p90_p10] )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'I de Moran' =
+				MAX ( t_ciudad_anio[moran_I] )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'Gini 2012' =
+				CALCULATE ( [Gini], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2012 )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'Gini 2026' =
+				CALCULATE ( [Gini], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2026 )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'p90/p10 2012' =
+				CALCULATE ( [p90/p10], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2012 )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'p90/p10 2026' =
+				CALCULATE ( [p90/p10], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2026 )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'Moran 2012' =
+				CALCULATE ( [I de Moran], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2012 )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'Moran 2026' =
+				CALCULATE ( [I de Moran], REMOVEFILTERS ( d_anio ), d_anio[ano] = 2026 )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'Cobertura valor' =
+				MAX ( t_ciudad_anio[manzanas_con_valor] )
+			formatString: #,0
+			displayFolder: Medidas
+
+		measure 'Cobertura altura' =
+				MAX ( t_ciudad_anio[manzanas_con_altura] )
+			formatString: #,0
+			displayFolder: Medidas
+
+		measure 'ρ valor inicial' =
+				LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "rho_valor_inicial" )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'ρ cambio en predios' =
+				LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "rho_predios" )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'ρ cambio en altura' =
+				LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "rho_altura" )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'Moran valorización' =
+				LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "moran_valorizacion" )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'Rangos 2026 vs 2012' =
+				LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "rangos_2026_vs_2012" )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'Silueta k=5' =
+				LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "silueta_k5" )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure 'ARI 30 semillas' =
+				LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "ari_semillas" )
+			formatString: 0.000
+			displayFolder: Medidas
+
+		measure '% mismo grupo (semillas)' =
+				LOOKUPVALUE ( t_indicadores[valor], t_indicadores[clave], "pct_igual_semillas" ) / 100
+			formatString: 0.0%
+			displayFolder: Medidas
+
+		measure 'Título filtro' =
+				VAR l = IF ( ISFILTERED ( d_localidad[localidad] ),
+				                     CONCATENATEX ( VALUES ( d_localidad[localidad] ), d_localidad[localidad], ", " ),
+				                     "Toda la ciudad" )
+				        RETURN l & " · " & FORMAT ( [Manzanas panel], "#,0" ) & " manzanas del panel"
+			displayFolder: Medidas
+
+		column mancodigo
+			dataType: string
+			sourceColumn: mancodigo
+
+		column loc_codigo
+			dataType: string
+			sourceColumn: loc_codigo
+
+		column localidad
+			dataType: string
+			sourceColumn: localidad
+
+		column panel_balanceado
+			dataType: string
+			sourceColumn: panel_balanceado
+
+		column v_real_2012
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: v_real_2012
+
+		column v_real_2026
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: v_real_2026
+
+		column var_real_pct
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: var_real_pct
+
+		column tcac_real
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: tcac_real
+
+		column tcac_nominal
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: tcac_nominal
+
+		column ano_pico_real
+			dataType: double
+			summarizeBy: none
+			sourceColumn: ano_pico_real
+
+		column caida_desde_pico_pct
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: caida_desde_pico_pct
+
+		column predios_2012
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: predios_2012
+
+		column predios_2026
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: predios_2026
+
+		column d_predios
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: d_predios
+
+		column altura_2012
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: altura_2012
+
+		column altura_2026
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: altura_2026
+
+		column d_altura
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: d_altura
+
+		column grupo
+			dataType: double
+			summarizeBy: none
+			sourceColumn: grupo
+
+		column tipologia
+			dataType: string
+			sourceColumn: tipologia
+
+		column lisa_valor_2012
+			dataType: string
+			sourceColumn: lisa_valor_2012
+
+		column lisa_valor_2026
+			dataType: string
+			sourceColumn: lisa_valor_2026
+
+		column lisa_valorizacion
+			dataType: string
+			sourceColumn: lisa_valorizacion
+
+		column lisa_fdr_valorizacion
+			dataType: string
+			sourceColumn: lisa_fdr_valorizacion
+
+		column rango_tcac
+			dataType: string
+			sourceColumn: rango_tcac
+			sortByColumn: orden_rango_tcac
+
+		column orden_rango_tcac
+			dataType: double
+			summarizeBy: none
+			sourceColumn: orden_rango_tcac
+
+		partition d_manzana = m
+			mode: import
+			source =
+					let
+					    Origen = Csv.Document(File.Contents(RutaDatos & "d_manzana.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					    Tipos = Table.TransformColumnTypes(Encabezados, {{"mancodigo", type text}, {"loc_codigo", type text}, {"localidad", type text}, {"panel_balanceado", type text}, {"v_real_2012", type number}, {"v_real_2026", type number}, {"var_real_pct", type number}, {"tcac_real", type number}, {"tcac_nominal", type number}, {"ano_pico_real", type number}, {"caida_desde_pico_pct", type number}, {"predios_2012", type number}, {"predios_2026", type number}, {"d_predios", type number}, {"altura_2012", type number}, {"altura_2026", type number}, {"d_altura", type number}, {"grupo", type number}, {"tipologia", type text}, {"lisa_valor_2012", type text}, {"lisa_valor_2026", type text}, {"lisa_valorizacion", type text}, {"lisa_fdr_valorizacion", type text}, {"rango_tcac", type text}, {"orden_rango_tcac", type number}}, "en-US")
+					in
+					    Tipos
+
+	table d_tipologia
+
+		column grupo
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: grupo
+
+		column orden
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: orden
+
+		column tipologia
+			dataType: string
+			sourceColumn: tipologia
+			sortByColumn: orden
+
+		column nombre_tecnico
+			dataType: string
+			sourceColumn: nombre_tecnico
+
+		column color
+			dataType: string
+			sourceColumn: color
+
+		column n
+			dataType: double
+			summarizeBy: none
+			sourceColumn: n
+
+		column pct
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: pct
+
+		column tcac_mediana
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: tcac_mediana
+
+		column pct_aumenta_altura
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: pct_aumenta_altura
+
+		column pct_aumenta_predios
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: pct_aumenta_predios
+
+		column valor_2012_mediano
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: valor_2012_mediano
+
+		column pct_min
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: pct_min
+
+		column pct_max
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: pct_max
+
+		column tcac_mediana_min
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: tcac_mediana_min
+
+		column tcac_mediana_max
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: tcac_mediana_max
+
+		column para_que_sirve
+			dataType: string
+			sourceColumn: para_que_sirve
+
+		partition d_tipologia = m
+			mode: import
+			source =
+					let
+					    Origen = Csv.Document(File.Contents(RutaDatos & "d_tipologia.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					    Tipos = Table.TransformColumnTypes(Encabezados, {{"grupo", Int64.Type}, {"orden", Int64.Type}, {"tipologia", type text}, {"nombre_tecnico", type text}, {"color", type text}, {"n", type number}, {"pct", type number}, {"tcac_mediana", type number}, {"pct_aumenta_altura", type number}, {"pct_aumenta_predios", type number}, {"valor_2012_mediano", type number}, {"pct_min", type number}, {"pct_max", type number}, {"tcac_mediana_min", type number}, {"tcac_mediana_max", type number}, {"para_que_sirve", type text}}, "en-US")
+					in
+					    Tipos
+
+	table f_manzana_anio
+
+		column mancodigo
+			dataType: string
+			sourceColumn: mancodigo
+
+		column ano
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ano
+
+		column v_nominal
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: v_nominal
+
+		column v_real
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: v_real
+
+		column n_predios
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: n_predios
+
+		column altura
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: altura
+
+		partition f_manzana_anio = m
+			mode: import
+			source =
+					let
+					    Origen = Csv.Document(File.Contents(RutaDatos & "f_manzana_anio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					    Tipos = Table.TransformColumnTypes(Encabezados, {{"mancodigo", type text}, {"ano", Int64.Type}, {"v_nominal", type number}, {"v_real", type number}, {"n_predios", type number}, {"altura", type number}}, "en-US")
+					in
+					    Tipos
+
+	table t_asociacion_localidad
+
+		column localidad
+			dataType: string
+			sourceColumn: localidad
+
+		column variable
+			dataType: string
+			sourceColumn: variable
+
+		column n
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: n
+
+		column rho
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: rho
+
+		column p
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: p
+
+		column significativa_fdr
+			dataType: string
+			sourceColumn: significativa_fdr
+
+		partition t_asociacion_localidad = m
+			mode: import
+			source =
+					let
+					    Origen = Csv.Document(File.Contents(RutaDatos & "t_asociacion_localidad.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					    Tipos = Table.TransformColumnTypes(Encabezados, {{"localidad", type text}, {"variable", type text}, {"n", Int64.Type}, {"rho", type number}, {"p", type number}, {"significativa_fdr", type text}}, "en-US")
+					in
+					    Tipos
+
+	table t_ciudad_anio
+
+		column ano
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ano
+
+		column mediana_nominal
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: mediana_nominal
+
+		column mediana_real
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: mediana_real
+
+		column gini
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: gini
+
+		column p90_p10
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: p90_p10
+
+		column theil
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: theil
+
+		column pct_entre_localidades
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: pct_entre_localidades
+
+		column moran_I
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: moran_I
+
+		column manzanas_con_valor
+			dataType: int64
+			summarizeBy: sum
+			sourceColumn: manzanas_con_valor
+
+		column manzanas_con_predios
+			dataType: int64
+			summarizeBy: sum
+			sourceColumn: manzanas_con_predios
+
+		column manzanas_con_altura
+			dataType: int64
+			summarizeBy: sum
+			sourceColumn: manzanas_con_altura
+
+		column indice_real_2012_100
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: indice_real_2012_100
+
+		partition t_ciudad_anio = m
+			mode: import
+			source =
+					let
+					    Origen = Csv.Document(File.Contents(RutaDatos & "t_ciudad_anio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					    Tipos = Table.TransformColumnTypes(Encabezados, {{"ano", Int64.Type}, {"mediana_nominal", type number}, {"mediana_real", type number}, {"gini", type number}, {"p90_p10", type number}, {"theil", type number}, {"pct_entre_localidades", type number}, {"moran_I", type number}, {"manzanas_con_valor", Int64.Type}, {"manzanas_con_predios", Int64.Type}, {"manzanas_con_altura", Int64.Type}, {"indice_real_2012_100", type number}}, "en-US")
+					in
+					    Tipos
+
+	table t_estabilidad
+
+		column escenario
+			dataType: string
+			sourceColumn: escenario
+
+		column descripcion
+			dataType: string
+			sourceColumn: descripcion
+
+		column ari_media
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: ari_media
+
+		column ari_min
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: ari_min
+
+		column ari_max
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: ari_max
+
+		column pct_igual_media
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: pct_igual_media
+
+		column pct_igual_min
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: pct_igual_min
+
+		column rep_ari_mayor_090
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: rep_ari_mayor_090
+
+		column inercia_rel_min_pct
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: inercia_rel_min_pct
+
+		column inercia_rel_media_pct
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: inercia_rel_media_pct
+
+		partition t_estabilidad = m
+			mode: import
+			source =
+					let
+					    Origen = Csv.Document(File.Contents(RutaDatos & "t_estabilidad.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					    Tipos = Table.TransformColumnTypes(Encabezados, {{"escenario", type text}, {"descripcion", type text}, {"ari_media", type number}, {"ari_min", type number}, {"ari_max", type number}, {"pct_igual_media", type number}, {"pct_igual_min", type number}, {"rep_ari_mayor_090", Int64.Type}, {"inercia_rel_min_pct", type number}, {"inercia_rel_media_pct", type number}}, "en-US")
+					in
+					    Tipos
+
+	table t_indicadores
+
+		column clave
+			dataType: string
+			sourceColumn: clave
+
+		column valor
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: valor
+
+		column descripcion
+			dataType: string
+			sourceColumn: descripcion
+
+		partition t_indicadores = m
+			mode: import
+			source =
+					let
+					    Origen = Csv.Document(File.Contents(RutaDatos & "t_indicadores.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					    Tipos = Table.TransformColumnTypes(Encabezados, {{"clave", type text}, {"valor", type number}, {"descripcion", type text}}, "en-US")
+					in
+					    Tipos
+
+	table t_serie_localidad
+
+		column ano
+			dataType: int64
+			summarizeBy: none
+			sourceColumn: ano
+
+		column localidad
+			dataType: string
+			sourceColumn: localidad
+
+		column mediana_real_localidad
+			dataType: double
+			summarizeBy: sum
+			sourceColumn: mediana_real_localidad
+
+		partition t_serie_localidad = m
+			mode: import
+			source =
+					let
+					    Origen = Csv.Document(File.Contents(RutaDatos & "t_serie_localidad.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+					    Tipos = Table.TransformColumnTypes(Encabezados, {{"ano", Int64.Type}, {"localidad", type text}, {"mediana_real_localidad", type number}}, "en-US")
+					in
+					    Tipos
+
+	relationship rel_f_manzana_anio_mancodigo_d_manzana
+		fromColumn: f_manzana_anio.mancodigo
+		toColumn: d_manzana.mancodigo
+
+	relationship rel_f_manzana_anio_ano_d_anio
+		fromColumn: f_manzana_anio.ano
+		toColumn: d_anio.ano
+
+	relationship rel_t_ciudad_anio_ano_d_anio
+		fromColumn: t_ciudad_anio.ano
+		toColumn: d_anio.ano
+
+	relationship rel_t_serie_localidad_ano_d_anio
+		fromColumn: t_serie_localidad.ano
+		toColumn: d_anio.ano
+
+	relationship rel_d_manzana_localidad_d_localidad
+		fromColumn: d_manzana.localidad
+		toColumn: d_localidad.localidad
+
+	relationship rel_t_serie_localidad_localidad_d_localidad
+		fromColumn: t_serie_localidad.localidad
+		toColumn: d_localidad.localidad
+
+	relationship rel_t_asociacion_localidad_localidad_d_localidad
+		fromColumn: t_asociacion_localidad.localidad
+		toColumn: d_localidad.localidad
+
+	relationship rel_d_manzana_tipologia_d_tipologia
+		fromColumn: d_manzana.tipologia
+		toColumn: d_tipologia.tipologia

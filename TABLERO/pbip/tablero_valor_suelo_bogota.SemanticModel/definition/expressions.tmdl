@@ -1,0 +1,5 @@
+expression RutaDatos = "C:\ruta\al\proyecto\TABLERO\datos\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3aeca5e1-5cb3-4d53-9bdd-d4dae5692bcb
+
+	annotation PBI_ResultType = Text
+

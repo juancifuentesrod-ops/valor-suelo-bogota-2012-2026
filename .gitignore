@@ -1,0 +1,12 @@
+DATOS_FUENTE/
+PANEL/
+FIGURAS/
+TABLERO/datos/
+TABLERO/mapa/
+TABLERO/imagenes/
+TABLERO/_visuales_retirados/
+TABLERO/pbip/**/StaticResources/RegisteredResources/
+*.pbix
+**/.pbi/
+__pycache__/
+.venv/

@@ -1,0 +1,97 @@
+table d_localidad
+	lineageTag: 2c4880e5-feca-4324-ac3e-4c3d83003f01
+
+	column localidad
+		dataType: string
+		lineageTag: 664a1d1c-c651-4e69-8c49-66b976f2348d
+		sourceColumn: localidad
+
+	column loc_codigo
+		dataType: string
+		lineageTag: ee2b2a8d-3e6b-4116-a427-d3157f7b5397
+		sourceColumn: loc_codigo
+
+	column ranking
+		dataType: double
+		lineageTag: eff47acb-fc22-4968-b718-36b1d4c0bb4c
+		summarizeBy: none
+		sourceColumn: ranking
+
+	column n_manzanas
+		dataType: double
+		lineageTag: 081f66c0-8904-4acf-b686-4622344bf58d
+		summarizeBy: sum
+		sourceColumn: n_manzanas
+
+	column mediana_real_2012
+		dataType: double
+		lineageTag: dbe21246-70d8-4835-ada1-e098fa168917
+		summarizeBy: sum
+		sourceColumn: mediana_real_2012
+
+	column mediana_real_2026
+		dataType: double
+		lineageTag: 6d0eff9a-11a8-4ac4-b7fa-d1f59db9f407
+		summarizeBy: sum
+		sourceColumn: mediana_real_2026
+
+	column tcac_real_mediana
+		dataType: double
+		lineageTag: 4b763818-7bfe-4a58-94b1-c7daf76fc4bd
+		summarizeBy: sum
+		sourceColumn: tcac_real_mediana
+
+	column tcac_real_p25
+		dataType: double
+		lineageTag: 970c1aa4-fcd6-4a96-8c6c-626002f9737c
+		summarizeBy: sum
+		sourceColumn: tcac_real_p25
+
+	column tcac_real_p75
+		dataType: double
+		lineageTag: 12479a6e-be9a-427b-b47c-ba411f8c4f42
+		summarizeBy: sum
+		sourceColumn: tcac_real_p75
+
+	column pct_manzanas_perdieron
+		dataType: double
+		lineageTag: 89a9f8c0-cf3d-4d0f-8f86-b80a39f530d8
+		summarizeBy: sum
+		sourceColumn: pct_manzanas_perdieron
+
+	column var_real_de_la_mediana_pct
+		dataType: double
+		lineageTag: ceab0387-3f2b-440d-a6b2-6b92cfd1997b
+		summarizeBy: sum
+		sourceColumn: var_real_de_la_mediana_pct
+
+	column tasa_descarte_pct
+		dataType: double
+		lineageTag: 48515013-a7aa-4fe1-847a-dbb832a7dd33
+		summarizeBy: sum
+		sourceColumn: tasa_descarte_pct
+
+	column pct_conglomerado_alta_valorizacion
+		dataType: double
+		lineageTag: 0ecd6d42-0b29-4b0f-9874-8b9d6124b41e
+		summarizeBy: sum
+		sourceColumn: pct_conglomerado_alta_valorizacion
+
+	column pct_conglomerado_baja_valorizacion
+		dataType: double
+		lineageTag: 5c188a96-26ad-44e5-a7c5-dbfb9d1cf8c8
+		summarizeBy: sum
+		sourceColumn: pct_conglomerado_baja_valorizacion
+
+	partition d_localidad = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "d_localidad.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"localidad", type text}, {"loc_codigo", type text}, {"ranking", type number}, {"n_manzanas", type number}, {"mediana_real_2012", type number}, {"mediana_real_2026", type number}, {"tcac_real_mediana", type number}, {"tcac_real_p25", type number}, {"tcac_real_p75", type number}, {"pct_manzanas_perdieron", type number}, {"var_real_de_la_mediana_pct", type number}, {"tasa_descarte_pct", type number}, {"pct_conglomerado_alta_valorizacion", type number}, {"pct_conglomerado_baja_valorizacion", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

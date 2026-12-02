@@ -1,0 +1,32 @@
+table t_serie_localidad
+	lineageTag: 25bd9317-502f-45d2-add8-12319c84e970
+
+	column ano
+		dataType: int64
+		lineageTag: de7f9d55-1360-4755-8899-d29efe68bb9d
+		summarizeBy: none
+		sourceColumn: ano
+
+	column localidad
+		dataType: string
+		lineageTag: 3494288a-99a0-41fe-b8b5-ed20e7cb5b94
+		sourceColumn: localidad
+
+	column mediana_real_localidad
+		dataType: double
+		lineageTag: 72672033-c012-488a-9480-3e189c6a5bc0
+		summarizeBy: sum
+		sourceColumn: mediana_real_localidad
+
+	partition t_serie_localidad = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(File.Contents(RutaDatos & "t_serie_localidad.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"ano", Int64.Type}, {"localidad", type text}, {"mediana_real_localidad", type number}}, "en-US")
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+
